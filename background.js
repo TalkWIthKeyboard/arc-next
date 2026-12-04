@@ -63,11 +63,21 @@ async function snapshot({ locks, homes }) {
 
 // Like Arc, Favorites and Spaces come back asleep after a restart and load when clicked; Chrome's session restore
 // would load every one of them. Only while the session is settling, so tabs opened later are left alone.
+// Chrome can restore a Space before its name, so a grouped tab is also recognised by a URL saved in the snapshot.
+const known = chrome.storage.local.get('sidebar').then(({ sidebar }) => new Set(sidebar?.groups.flatMap((g) => g.urls)));
 async function nap(tab) {
-  if (!settling || tab.active || tab.discarded || !isWeb(tab.pendingUrl || tab.url)) return;
-  if (tab.pinned || (await managed(tab.groupId))) chrome.tabs.discard(tab.id).catch(() => {});
+  const url = tab.pendingUrl || tab.url;
+  if (!settling || tab.active || tab.discarded || !isWeb(url)) return;
+  if (tab.pinned || (tab.groupId > -1 && (await known).has(url)) || (await managed(tab.groupId))) chrome.tabs.discard(tab.id).catch(() => {});
 }
 const napAll = async () => (await chrome.tabs.query({})).forEach(nap);
+
+// Spaces start the session collapsed, except one holding the tab being viewed (collapsing would hide it).
+async function fold() {
+  const active = new Set((await chrome.tabs.query({ active: true })).map((t) => t.groupId));
+  for (const g of await chrome.tabGroups.query({ collapsed: false }))
+    if (g.title?.startsWith(MARK) && !active.has(g.id)) chrome.tabGroups.update(g.id, { collapsed: true }).catch(() => {});
+}
 
 // Tabs restore() has to open itself load once, so the sidebar has a title and an icon, and are then put to sleep.
 const drowsy = new Set();
@@ -75,6 +85,7 @@ const drowsy = new Set();
 async function restore() {
   const { sidebar } = await chrome.storage.local.get('sidebar');
   napAll(); // tabs Chrome restored before this worker started
+  fold();
   await new Promise((r) => setTimeout(r, 4000)); // give Chrome's own session restore the first go
   const [tabs, groups] = await Promise.all([chrome.tabs.query({}), chrome.tabGroups.query({})]);
   // Chrome brings pinned tabs back by itself even with session restore off, but not groups, so the two are
@@ -94,10 +105,7 @@ async function restore() {
   await update(() => false); // the syncs above are done: their locks follow the tabs into sleep (onReplaced)
   await napAll(); // now that every Space has its name again
   settling = false;
-  // Spaces start the session collapsed, except one holding the tab being viewed (collapsing would hide it).
-  const active = new Set((await chrome.tabs.query({ active: true })).map((t) => t.groupId));
-  for (const g of await chrome.tabGroups.query({ collapsed: false }))
-    if (g.title?.startsWith(MARK) && !active.has(g.id)) chrome.tabGroups.update(g.id, { collapsed: true }).catch(() => {});
+  fold(); // again for Spaces that arrived, or were named, during the wait
   if (!pins.length && !lost.length) return update(() => {}); // all there: bring the snapshot up to date
   const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null);
   if (!win) return;
@@ -147,6 +155,7 @@ function sync(tabId, claimOrphan) {
   return update(async ({ locks, orphans, homes }) => {
     const tab = await chrome.tabs.get(tabId).catch(() => null);
     if (!tab) return false;
+    nap(tab); // restored after the worker started
     const group = tab.pinned ? null : await managed(tab.groupId);
     if (!tab.pinned && !group) {
       if (!(tabId in locks)) return false;
