@@ -47,7 +47,7 @@ async function save(state, remember = true) {
 // and URLs, in tab order. If Chrome starts without them (session restore off, or a crash), restore() rebuilds it.
 let settling = false;
 async function snapshot({ locks, homes }) {
-  const [tabs, live] = await Promise.all([chrome.tabs.query({}), chrome.tabGroups.query({})]);
+  const tabs = await chrome.tabs.query({});
   const pinned = [];
   const groups = new Map();
   for (const t of tabs) {
@@ -56,34 +56,63 @@ async function snapshot({ locks, homes }) {
     if (!url) continue;
     if (!home) pinned.push(url);
     else if (groups.has(home.title)) groups.get(home.title).urls.push(url);
-    else groups.set(home.title, { title: home.title, color: home.color, collapsed: !!live.find((g) => g.id === home.groupId)?.collapsed, urls: [url] });
+    else groups.set(home.title, { title: home.title, color: home.color, urls: [url] });
   }
   await chrome.storage.local.set({ sidebar: { pinned, groups: [...groups.values()] } });
 }
 
+// Like Arc, Favorites and Spaces come back asleep after a restart and load when clicked; Chrome's session restore
+// would load every one of them. Only while the session is settling, so tabs opened later are left alone.
+async function nap(tab) {
+  if (!settling || tab.active || tab.discarded || !isWeb(tab.pendingUrl || tab.url)) return;
+  if (tab.pinned || (await managed(tab.groupId))) chrome.tabs.discard(tab.id).catch(() => {});
+}
+const napAll = async () => (await chrome.tabs.query({})).forEach(nap);
+
+// Tabs restore() has to open itself load once, so the sidebar has a title and an icon, and are then put to sleep.
+const drowsy = new Set();
+
 async function restore() {
   const { sidebar } = await chrome.storage.local.get('sidebar');
+  napAll(); // tabs Chrome restored before this worker started
   await new Promise((r) => setTimeout(r, 4000)); // give Chrome's own session restore the first go
-  settling = false;
-  if (!sidebar) return update(() => {}); // nothing saved yet: take the first snapshot
   const [tabs, groups] = await Promise.all([chrome.tabs.query({}), chrome.tabGroups.query({})]);
   // Chrome brings pinned tabs back by itself even with session restore off, but not groups, so the two are
-  // checked separately: pinned tabs are rebuilt only if none came back, groups one by one by title.
+  // checked separately: pinned tabs are rebuilt only if none came back, groups one by one.
   // ponytail: only at startup, and a group that came back short is left as it is. If Chrome starts with no
   // window the rebuild waits for the next start; compare per URL on windows.onCreated if that ever matters.
-  const pins = tabs.some((t) => t.pinned) ? [] : sidebar.pinned;
-  const lost = sidebar.groups.filter((g) => !groups.some((x) => x.title === g.title));
+  const pins = !sidebar || tabs.some((t) => t.pinned) ? [] : sidebar.pinned;
+  const lost = [];
+  for (const g of sidebar?.groups || []) {
+    if (groups.some((x) => x.title === g.title)) continue;
+    // Chrome can restore a group's tabs without its name: find it by URL and name it again rather than open a copy.
+    const back = tabs.find((t) => t.groupId > -1 && g.urls.includes(t.pendingUrl || t.url));
+    if (!back) lost.push(g);
+    else if (await chrome.tabGroups.update(back.groupId, { title: g.title, color: g.color }).catch(() => null))
+      for (const t of tabs) if (t.groupId === back.groupId) sync(t.id, true);
+  }
+  await update(() => false); // the syncs above are done: their locks follow the tabs into sleep (onReplaced)
+  await napAll(); // now that every Space has its name again
+  settling = false;
+  // Spaces start the session collapsed, except one holding the tab being viewed (collapsing would hide it).
+  const active = new Set((await chrome.tabs.query({ active: true })).map((t) => t.groupId));
+  for (const g of await chrome.tabGroups.query({ collapsed: false }))
+    if (g.title?.startsWith(MARK) && !active.has(g.id)) chrome.tabGroups.update(g.id, { collapsed: true }).catch(() => {});
   if (!pins.length && !lost.length) return update(() => {}); // all there: bring the snapshot up to date
   const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null);
   if (!win) return;
-  const open = (url, pinned) => chrome.tabs.create({ url, pinned, active: false, windowId: win.id }).then((t) => t.id);
+  const open = (url, pinned) =>
+    chrome.tabs.create({ url, pinned, active: false, windowId: win.id }).then((t) => {
+      drowsy.add(t.id);
+      return t.id;
+    });
   for (const url of pins) await open(url, true);
   const top = (await chrome.tabs.query({ windowId: win.id, pinned: true })).length;
   for (const g of lost.reverse()) {
     const tabIds = [];
     for (const url of g.urls) tabIds.push(await open(url, false));
     const groupId = await chrome.tabs.group({ tabIds, createProperties: { windowId: win.id } });
-    await chrome.tabGroups.update(groupId, { title: g.title, color: g.color, collapsed: g.collapsed });
+    await chrome.tabGroups.update(groupId, { title: g.title, color: g.color, collapsed: true });
     await chrome.tabGroups.move(groupId, { index: top }); // each to the top, so walk them backwards
   }
 }
@@ -154,6 +183,7 @@ chrome.tabs.onUpdated.addListener((tabId, info, tab) => {
   // When a guarded tab closes, Chrome first reports it as unpinned / ungrouped (with index -1) and then fires
   // onRemoved. That is not the user's doing: ignore it, or the lock is gone before onRemoved can restore the tab.
   if (tab.index === -1) return;
+  if (info.status === 'complete' && drowsy.delete(tabId)) setTimeout(() => chrome.tabs.discard(tabId).catch(() => {}), 2000);
   if (info.pinned !== undefined || info.groupId !== undefined) sync(tabId, false);
   else if (info.url) sync(tabId, true);
 });
@@ -373,6 +403,6 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   // First-run walkthrough, shown once. The flag guards against "install" firing again for the same profile.
   if (reason !== 'install' || (await chrome.storage.local.get('welcomed')).welcomed) return;
   await chrome.storage.local.set({ welcomed: true });
-  chrome.tabs.create({ url: 'onboarding.html' });
+  chrome.tabs.create({ url: 'onboarding.html?first' });
 });
 chrome.runtime.onStartup.addListener(boot);
