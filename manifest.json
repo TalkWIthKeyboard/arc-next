@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "arc-next: Native Vertical Tabs, Spaces & Command Bar",
   "short_name": "arc-next",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Arc-style sidebar on Chrome's native vertical tabs, no side panel. Favorites, Spaces, command bar, auto-archive & Arc import.",
   "permissions": ["tabs", "tabGroups", "storage", "sessions", "alarms", "bookmarks", "history", "favicon", "search", "scripting"],
   "background": {

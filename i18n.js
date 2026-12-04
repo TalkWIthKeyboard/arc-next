@@ -14,6 +14,7 @@ const S = {
     shortcuts: 'Keyboard shortcuts',
     importArc: 'Import from Arc',
     guide: 'Setup guide',
+    stats: 'Send anonymous usage stats',
 
     search: 'Search',
     open: 'Open',
@@ -119,6 +120,7 @@ const S = {
     shortcuts: '键盘快捷键',
     importArc: '从 Arc 导入',
     guide: '使用引导',
+    stats: '发送匿名使用统计',
 
     search: '搜索',
     open: '打开',
@@ -222,6 +224,7 @@ const S = {
     shortcuts: '鍵盤快速鍵',
     importArc: '從 Arc 匯入',
     guide: '使用導覽',
+    stats: '傳送匿名使用統計',
 
     search: '搜尋',
     open: '開啟',
@@ -325,6 +328,7 @@ const S = {
     shortcuts: 'キーボード ショートカット',
     importArc: 'Arc から読み込む',
     guide: 'セットアップガイド',
+    stats: '匿名の利用統計を送信',
 
     search: '検索',
     open: '開く',

@@ -2,6 +2,7 @@
 // off by itself wherever an extension is able to know (shortcuts, pinned tabs, the 🧲 group, the overlay).
 import { ready, t } from './i18n.js';
 import { MARK, parseArc } from './lib.js';
+import { track } from './stats.js';
 
 const app = document.getElementById('app');
 const state = { step: 0, sidebar: false, keys: {}, pinned: false, space: false, search: false, arc: null, pick: {}, dest: {}, imported: null, err: '' };
@@ -18,6 +19,7 @@ const check = (done, label, yes, no) => `<div class="check${done ? ' done' : ''}
 
 const STEPS = [
   {
+    id: 'welcome',
     next: () => t('getStarted'),
     art: () => hero,
     body: () => `<h1>${t('welcomeH')}</h1>
@@ -26,6 +28,7 @@ const STEPS = [
   },
 
   {
+    id: 'sidebar',
     next: 'done',
     skip: true,
     onNext: () => {
@@ -45,6 +48,7 @@ const STEPS = [
   },
 
   {
+    id: 'keys',
     next: 'continue',
     skip: true,
     done: () => !!(state.keys.palette && state.keys.space),
@@ -60,6 +64,7 @@ const STEPS = [
   },
 
   {
+    id: 'import',
     drop: true,
     next: () => t(state.imported ? 'continue' : 'import'),
     skip: () => !state.imported,
@@ -105,6 +110,7 @@ const STEPS = [
   },
 
   {
+    id: 'pin',
     next: 'continue',
     skip: true,
     done: () => state.pinned,
@@ -116,6 +122,7 @@ const STEPS = [
   },
 
   {
+    id: 'space',
     next: 'continue',
     skip: true,
     done: () => state.space,
@@ -133,6 +140,7 @@ const STEPS = [
   },
 
   {
+    id: 'search',
     next: 'continue',
     skip: true,
     done: () => state.search,
@@ -152,6 +160,7 @@ const STEPS = [
   },
 
   {
+    id: 'pip',
     next: 'done',
     skip: true,
     extra: () => `<button class="link" type="button" id="pip">${t('pipExtra')}</button>`,
@@ -166,9 +175,11 @@ const STEPS = [
   },
 
   {
+    id: 'end',
     next: () => t('startBrowsing'),
     art: () => hero,
     onNext: async () => {
+      tally('onb_finish');
       const t = await chrome.tabs.getCurrent();
       if (t) chrome.tabs.remove(t.id);
     },
@@ -258,6 +269,7 @@ async function importArc() {
     await chrome.tabGroups.update(groupId, { title, collapsed: g.folder });
     await chrome.tabGroups.move(groupId, { index: pinned });
   }
+  track('arc_import');
   return { tabs: count };
 }
 
@@ -274,6 +286,10 @@ addEventListener('drop', (e) => {
   e.preventDefault();
   if (STEPS[state.step].drop && !state.imported && e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
 });
+
+// Only the run opened on install is counted, so the funnel reads as "how far new users get".
+const tally = (name) => location.search === '?first' && track(name);
+const seen = () => tally(`onb_${state.step}_${STEPS[state.step].id}`);
 
 let last = '';
 function render() {
@@ -301,9 +317,13 @@ function render() {
   const go = (n) => {
     state.step = Math.max(0, Math.min(STEPS.length - 1, n));
     render();
+    seen();
   };
   on('back', () => go(state.step - 1));
-  on('skip', () => go(state.step + 1));
+  on('skip', () => {
+    tally(`onb_skip_${state.step}_${s.id}`);
+    go(state.step + 1);
+  });
   on('next', async () => {
     document.getElementById('next').disabled = true; // an import takes a moment; no double clicks
     if ((await s.onNext?.()) === false) return render();
@@ -344,4 +364,5 @@ if (location.hash === '#import') state.step = STEPS.findIndex((s) => s.drop);
 state.hours = (await chrome.storage.local.get({ archiveHours: 12 })).archiveHours;
 await ready;
 render();
+seen();
 detect();

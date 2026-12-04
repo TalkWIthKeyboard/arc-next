@@ -29,6 +29,7 @@
   .cleanup .row { padding: 0; min-height: 0; }
   #when { margin-left: auto; font-weight: 600; color: var(--blue); }
   input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--blue); cursor: pointer; }
+  .row input[type="checkbox"] { margin-left: auto; width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
   .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
   nav { display: flex; flex-direction: column; margin-top: 4px; padding: 0 6px; }
   nav button { all: unset; cursor: pointer; display: flex; align-items: center; min-height: 40px; color: var(--blue); font-weight: 600; }
@@ -53,6 +54,11 @@
   </div>
   <input type="range" id="hours" min="0" max="4" step="1">
   <div class="ticks" aria-hidden="true"><span>Off</span><span>12h</span><span>1d</span><span>3d</span><span>7d</span></div>
+</div>
+<div class="card row">
+  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 13.5h11M4.5 11V8M8 11V4M11.5 11V6.5"/></svg>
+  <label for="stats" id="l-stats">Send anonymous usage stats</label>
+  <input type="checkbox" id="stats">
 </div>
 <nav>
   <button type="button" id="shortcuts"></button>

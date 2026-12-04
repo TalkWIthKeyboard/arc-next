@@ -163,7 +163,7 @@ Type a few letters:
 - **For Arc's mini player, turn on Chrome's own.** Open `chrome://settings/content/autoPictureInPicture` and choose **Sites can enter picture-in-picture automatically**. A video that is playing with sound then moves into a small window when you switch tabs and goes back when you return. Chrome keeps one mini player at a time, only on `https` pages, and decides where the window sits.
 - **⌘D is Chrome's "Bookmark this tab" by default.** Once it belongs to arc-next, use the star in the address bar to add bookmarks.
 - **The overlay's colors do not follow your Chrome theme automatically.** An extension cannot read the browser's theme color. The colors are derived from one value, `--seed`, at the top of `palette.html`; change it when you change your theme.
-- All data is read locally. The extension makes no network requests.
+- All data is read locally. The only network request is anonymous setup-guide stats (which steps were reached), which you can turn off in the popup. See [PRIVACY.md](PRIVACY.md).
 
 ## License
 
