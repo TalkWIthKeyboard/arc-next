@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Volet vs arc-next: Arc Sidebar Extensions for Chrome (2026)</title>
+<meta name="description" content="Volet (Chrome side panel) vs arc-next (native vertical tabs): Spaces, StorableSidebar.json and Markdown import, Peek, search and sync compared.">
+<link rel="canonical" href="https://arcnext.cc/blog/arc-next-vs-volet/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-39WB9QW2ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-39WB9QW2ET");</script>
+<link rel="icon" href="/site/icon32.png">
+<link rel="preload" as="font" type="font/woff2" href="/site/InstrumentSerif.woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="arc-next vs Volet: which Arc-style Chrome extension fits you?">
+<meta property="og:description" content="Volet (Chrome side panel) vs arc-next (native vertical tabs): Spaces, StorableSidebar.json and Markdown import, Peek, search and sync compared.">
+<meta property="og:url" content="https://arcnext.cc/blog/arc-next-vs-volet/">
+<meta property="og:image" content="https://arcnext.cc/site/og-1200x630.png">
+<meta property="og:site_name" content="arc-next">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "arc-next vs Volet: which Arc-style Chrome extension fits you?", "description": "Volet (Chrome side panel) vs arc-next (native vertical tabs): Spaces, StorableSidebar.json and Markdown import, Peek, search and sync compared.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "arc-next", "url": "https://arcnext.cc/"}, "publisher": {"@type": "Organization", "name": "arc-next", "url": "https://arcnext.cc/", "logo": {"@type": "ImageObject", "url": "https://arcnext.cc/site/icon96.png"}}, "mainEntityOfPage": "https://arcnext.cc/blog/arc-next-vs-volet/", "image": "https://arcnext.cc/site/og-1200x630.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "arc-next", "item": "https://arcnext.cc/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://arcnext.cc/blog/"}, {"@type": "ListItem", "position": 3, "name": "arc-next vs Volet: which Arc-style Chrome extension fits you?", "item": "https://arcnext.cc/blog/arc-next-vs-volet/"}]}]
+</script>
+<header class="nav wrap">
+  <a class="brand" href="/">
+    <img src="/site/icon96.png" width="36" height="36" alt="">
+    <strong>arc-next</strong>
+  </a>
+  <a href="/blog/">Blog</a>
+  <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a>
+  <a class="btn" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Add to Chrome</a>
+</header>
+<main class="wrap">
+<article>
+  <nav class="small crumbs" aria-label="Breadcrumb"><a href="/">arc-next</a> / <a href="/blog/">Blog</a></nav>
+  <h1>arc-next vs Volet: which Arc-style Chrome extension fits you?</h1>
+  <p class="small">December 6, 2026 · written by the arc-next author</p>
+
+  <p>Volet is a newer Arc-style extension for Chrome, a rewrite inspired by Arcify. It is free, open source, and has more of Arc's sidebar in it than most: Spaces with their own color, nested folders, a search palette, auto-archive and an Arc import. arc-next covers much of the same ground from the other direction, by changing Chrome's own vertical tabs instead of drawing a sidebar.</p>
+  <p class="small">I wrote arc-next, so read this as one side's view. What I say about Volet comes from <a href="https://github.com/pierregoutheraud/volet">its README</a> and <a href="https://chromewebstore.google.com/detail/volet/jmdpahbekiokaiailpchobodmfkcjipg">its Chrome Web Store listing</a> as they were on December 6, 2026.  If something here is out of date, <a href="https://github.com/TalkWIthKeyboard/arc-next/issues">tell me</a> and I will fix it.</p>
+
+  <h2>A panel beside the tabs, or the tabs themselves</h2>
+  <p><strong>Volet lives in Chrome's side panel.</strong> Because it draws every row itself, it can show nested folders, a favorites grid and a color for each Space. Chrome's own tab strip keeps running next to it.</p>
+  <p><strong>arc-next lives in Chrome's vertical tab strip.</strong> It draws nothing. It makes Chrome's pinned tabs and tab groups act like Arc's Favorites and Spaces, so what you see is exactly what Chrome's strip can show, and no more.</p>
+
+  <h2>Side by side</h2>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>arc-next</th><th>Volet</th></tr>
+    <tr><td>Where the sidebar is</td><td>Chrome's native vertical tab strip</td><td>Chrome's side panel</td></tr>
+    <tr><td>Spaces</td><td>Chrome tab groups named <code>🧲 Work</code>. Groups collapse; other Spaces are not hidden</td><td>Each Space has its own tabs and tints the sidebar in its color. In Chrome's strip each Space is a tab group, and inactive ones are collapsed</td></tr>
+    <tr><td>Favorites</td><td>Chrome's own pinned tabs. <kbd>⌘W</kbd> resets instead of closing</td><td>A grid shared by all Spaces. Open favorites are Chrome's pinned tabs</td></tr>
+    <tr><td>Folders</td><td>Each folder is its own group, such as <code>🧲 Work/Docs</code>. Not nested in the strip</td><td>Nested folders</td></tr>
+    <tr><td>Search</td><td>Built in (<kbd>⌘T</kbd> once you set it): tabs, bookmarks, history, web search</td><td>Built in (<kbd>Ctrl</kbd>+<kbd>M</kbd>): tabs, pins, favorites, archived tabs, Spaces, actions, web search</td></tr>
+    <tr><td>Peek</td><td>Yes, for links that leave a pinned page</td><td>No. Its README lists Peek, Split View and Little Arc as not possible</td></tr>
+    <tr><td>Auto-archive</td><td>Yes, 12 hours by default (or 1, 3 or 7 days, or off)</td><td>Yes, after 12 hours (configurable)</td></tr>
+    <tr><td>Recent tab switcher</td><td>No</td><td>Yes (<kbd>Ctrl</kbd>+<kbd>Q</kbd>)</td></tr>
+    <tr><td>Import from Arc</td><td><code>StorableSidebar.json</code> and <code>Arc Data Export.md</code></td><td><code>StorableSidebar.json</code>, including Space colors</td></tr>
+    <tr><td>Sync across computers</td><td>No. The sidebar is kept on this computer</td><td>Spaces, pins, folders and favorites, through Chrome bookmark sync</td></tr>
+    <tr><td>License</td><td>MIT</td><td>GPL-3.0</td></tr>
+  </table></div>
+
+  <h2>Importing from Arc</h2>
+  <p>Both import Arc's <code>StorableSidebar.json</code>. Volet keeps your Space colors and nested folders, which arc-next cannot show in Chrome's strip: arc-next turns each folder into its own group, named <code>🧲 Work/Docs</code>. arc-next also reads <code>Arc Data Export.md</code>, the file Arc's Export Data makes, which is the easier one to get on Windows (<a href="/blog/import-arc-data-export-md/">how that import works</a>). In arc-next, imported tabs do not load until you click them.</p>
+
+  <h2>One strip or two</h2>
+  <p>Volet's README is direct about the limit of a side panel extension: Chrome's own tab strip stays, and Chrome's built-in vertical tabs can replace the top strip if you prefer. With vertical tabs on, that is two columns of tabs. arc-next avoids that by having no panel, and pays for it by living inside what Chrome's strip can show.</p>
+
+  <h2>Pick Volet if</h2>
+  <ul>
+    <li>You want Spaces that switch with a swipe and recolor the sidebar, like Arc.</li>
+    <li>You want nested folders that stay nested.</li>
+    <li>You want your sidebar on every computer through Chrome sync.</li>
+    <li>You are fine with Chrome's own tab strip staying on screen. Volet's README says it stays, and that Spaces keep it tidy by collapsing other Spaces' groups.</li>
+  </ul>
+
+  <h2>Pick arc-next if</h2>
+  <ul>
+    <li>You want one list of tabs, not a panel next to a tab strip.</li>
+    <li>You want Peek: links that leave a pinned page open in a floating window.</li>
+    <li>You only have <code>Arc Data Export.md</code>, or do not want to dig <code>StorableSidebar.json</code> out of a Windows system folder. Volet's import reads the JSON file.</li>
+    <li>You want the command bar to search your history and bookmarks too. Volet's README lists tabs, pins, favorites, archived tabs and Spaces.</li>
+  </ul>
+  <p>Use one or the other. Both take charge of Chrome's pinned tabs and tab groups, and two managers will undo each other's work. For the older of the two side panel extensions, see <a href="/blog/arc-next-vs-arcify/">arc-next vs Arcify</a>.</p>
+
+  <h2>Questions</h2>
+  <h3>Is arc-next related to Volet or Arcify?</h3>
+  <p>No. Volet is a rewrite inspired by Arcify. arc-next shares no code with either and has no side panel.</p>
+  <h3>Which import is more complete?</h3>
+  <p>From <code>StorableSidebar.json</code>, Volet keeps more of the look: Space colors and nested folders. arc-next reads more kinds of file, and keeps Favorites, pinned tabs and Today tabs apart so you can choose where each goes.</p>
+  <h3>Does either one cost money?</h3>
+  <p>No. Both are free and open source.</p>
+  <h3>Can I run both?</h3>
+  <p>I would not. Both manage Chrome's pinned tabs and tab groups, and they will disagree about them.</p>
+  <div class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Add arc-next to Chrome</a></div>
+  <p class="small">More: <a href="/blog/arc-to-chrome/">The full Arc to Chrome guide</a> · <a href="/blog/import-arc-data-export-md/">Import Arc Data Export.md</a> · <a href="/blog/arc-next-vs-arcify/">arc-next vs Arcify</a></p>
+</article>
+</main>
+<footer class="wrap small">
+  <p>arc-next is an independent open-source project under the MIT license. It is not affiliated with or endorsed by The Browser Company or Atlassian. "Arc" is a trademark of its owner. This website uses Google Analytics to count visits; the extension sends only the anonymous setup-guide stats described in the privacy policy.</p>
+  <p><a href="https://github.com/TalkWIthKeyboard/arc-next/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next/issues">Feedback</a> · <a href="/blog/">Blog</a> · <a href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Chrome Web Store</a></p>
+  <p>Listed on <a href="https://www.opensourcealternatives.to">Open Source Alternatives</a> · <a href="https://alternativeto.net/software/arc-next/about/?utm_source=badge&amp;utm_medium=referral">AlternativeTo</a></p>
+</footer>
+</html>

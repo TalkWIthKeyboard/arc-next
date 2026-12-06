@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Arcify vs arc-next: Arc Sidebar Extensions for Chrome (2026)</title>
+<meta name="description" content="Arcify (Chrome side panel) vs arc-next (native vertical tabs): Spaces, pinned tabs, Arc import, Spotlight search and bookmark sync compared.">
+<link rel="canonical" href="https://arcnext.cc/blog/arc-next-vs-arcify/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-39WB9QW2ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-39WB9QW2ET");</script>
+<link rel="icon" href="/site/icon32.png">
+<link rel="preload" as="font" type="font/woff2" href="/site/InstrumentSerif.woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="arc-next vs Arcify: which Arc-style Chrome extension fits you?">
+<meta property="og:description" content="Arcify (Chrome side panel) vs arc-next (native vertical tabs): Spaces, pinned tabs, Arc import, Spotlight search and bookmark sync compared.">
+<meta property="og:url" content="https://arcnext.cc/blog/arc-next-vs-arcify/">
+<meta property="og:image" content="https://arcnext.cc/site/og-1200x630.png">
+<meta property="og:site_name" content="arc-next">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "arc-next vs Arcify: which Arc-style Chrome extension fits you?", "description": "Arcify (Chrome side panel) vs arc-next (native vertical tabs): Spaces, pinned tabs, Arc import, Spotlight search and bookmark sync compared.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "arc-next", "url": "https://arcnext.cc/"}, "publisher": {"@type": "Organization", "name": "arc-next", "url": "https://arcnext.cc/", "logo": {"@type": "ImageObject", "url": "https://arcnext.cc/site/icon96.png"}}, "mainEntityOfPage": "https://arcnext.cc/blog/arc-next-vs-arcify/", "image": "https://arcnext.cc/site/og-1200x630.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "arc-next", "item": "https://arcnext.cc/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://arcnext.cc/blog/"}, {"@type": "ListItem", "position": 3, "name": "arc-next vs Arcify: which Arc-style Chrome extension fits you?", "item": "https://arcnext.cc/blog/arc-next-vs-arcify/"}]}]
+</script>
+<header class="nav wrap">
+  <a class="brand" href="/">
+    <img src="/site/icon96.png" width="36" height="36" alt="">
+    <strong>arc-next</strong>
+  </a>
+  <a href="/blog/">Blog</a>
+  <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a>
+  <a class="btn" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Add to Chrome</a>
+</header>
+<main class="wrap">
+<article>
+  <nav class="small crumbs" aria-label="Breadcrumb"><a href="/">arc-next</a> / <a href="/blog/">Blog</a></nav>
+  <h1>arc-next vs Arcify: which Arc-style Chrome extension fits you?</h1>
+  <p class="small">December 6, 2026 · written by the arc-next author</p>
+
+  <p>Arcify is one of the best-known Arc-style extensions for Chrome: about 3,000 users on the Chrome Web Store in December 2026, open source, and still updated (version 5.3.0 on November 23, 2026). If you are leaving Arc before December 22, it is probably on your list. arc-next is newer and smaller, and it makes the opposite choice about where the sidebar lives.</p>
+  <p class="small">I wrote arc-next, so read this as one side's view. What I say about Arcify comes from <a href="https://github.com/nisargkolhe/arcify">its README</a> and <a href="https://chromewebstore.google.com/detail/arcify-arc-like-vertical/ghbflkcnhdpkmbbdoflmemnifphjehec">its Chrome Web Store listing</a> as they were on December 6, 2026. I have not found an Arc import in either, or in its source. If something here is out of date, <a href="https://github.com/TalkWIthKeyboard/arc-next/issues">tell me</a> and I will fix it.</p>
+
+  <h2>The one difference that decides most of it</h2>
+  <p><strong>Arcify is a sidebar in Chrome's side panel.</strong> It draws its own list of tabs, and that list can do things Chrome's own tab strip cannot. Chrome's tab strip is still there, on top or on the side.</p>
+  <p><strong>arc-next has no sidebar of its own.</strong> You turn on Chrome's built-in vertical tabs, and arc-next changes how pinned tabs and tab groups behave in that one strip. There is one list of tabs, and it cannot do more than Chrome's strip allows.</p>
+
+  <h2>Side by side</h2>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>arc-next</th><th>Arcify</th></tr>
+    <tr><td>Where the sidebar is</td><td>Chrome's native vertical tab strip</td><td>Chrome's side panel</td></tr>
+    <tr><td>Spaces</td><td>Chrome tab groups named <code>🧲 Work</code>. Groups collapse; other Spaces are not hidden</td><td>Stored by the extension, separate from tab groups. Mirroring them to tab groups is an option, off by default</td></tr>
+    <tr><td>Pinned tabs</td><td>Chrome's own pinned tabs. <kbd>⌘W</kbd> resets instead of closing</td><td>Saved as Chrome bookmarks</td></tr>
+    <tr><td>Folders</td><td>Each folder is its own group, such as <code>🧲 Work/Docs</code>. Not nested in the strip</td><td>Folders inside a Space</td></tr>
+    <tr><td>Search</td><td>Built in (<kbd>⌘T</kbd> once you set it): tabs, bookmarks, history, web search</td><td>A second extension, Arcify Spotlight</td></tr>
+    <tr><td>Peek</td><td>Yes, for links that leave a pinned page</td><td>Not listed</td></tr>
+    <tr><td>Auto-archive</td><td>Yes, 12 hours by default (or 1, 3 or 7 days, or off)</td><td>Yes</td></tr>
+    <tr><td>Split view</td><td>Chrome's own split view works. Arc split views import as separate tabs, and a pair cannot be pinned as one item</td><td>Yes, using Chrome's split view (Chrome 155 or later to create one), and a pair can be pinned</td></tr>
+    <tr><td>Import from Arc</td><td><code>StorableSidebar.json</code> and <code>Arc Data Export.md</code></td><td>Not listed in December 2026</td></tr>
+    <tr><td>Sync across computers</td><td>No. The sidebar is kept on this computer</td><td>Pinned tabs and folders, through Chrome bookmark sync</td></tr>
+    <tr><td>Download size and license</td><td>93 KB, MIT</td><td>24 MB, GPL-3.0</td></tr>
+  </table></div>
+
+  <h2>Bringing your Arc sidebar over</h2>
+  <p>This is the largest practical gap between the two right now. arc-next reads Arc's <code>StorableSidebar.json</code> and <a href="/blog/import-arc-data-export-md/"><code>Arc Data Export.md</code></a>, and opens your Favorites as pinned tabs and your Spaces and folders as tab groups. The <a href="/blog/arc-to-chrome/">Arc to Chrome guide</a> has the steps. With Arcify you rebuild your Spaces by hand, or import Chrome tab groups you already have.</p>
+
+  <h2>Sync and backup</h2>
+  <p>Arcify keeps pinned tabs and folders in Chrome bookmarks, so they follow your Google account to another computer. arc-next does not sync. It keeps a local copy of your pinned tabs and Spaces and rebuilds them if Chrome starts without them, on that computer only. If you work on two machines, this is a real point for Arcify.</p>
+
+  <h2>Pick Arcify if</h2>
+  <ul>
+    <li>You want a sidebar that shows one Space at a time, the way Arc did.</li>
+    <li>You want your pinned tabs and folders on every computer through Chrome sync.</li>
+    <li>You use split view a lot and want to pin a pair as one item.</li>
+    <li>You do not mind Chrome's own tab strip staying on screen next to the panel.</li>
+  </ul>
+
+  <h2>Pick arc-next if</h2>
+  <ul>
+    <li>You want one list of tabs, not a panel next to a tab strip.</li>
+    <li>You are bringing a sidebar over from Arc and want it imported.</li>
+    <li>You want search, Peek and auto-archive in one small extension.</li>
+    <li>You want Chrome's own pinned tabs to go back to their address on <kbd>⌘W</kbd> instead of closing.</li>
+  </ul>
+  <p>They do not conflict on paper, but running two extensions that both manage pinned tabs and tab groups is asking for surprises. Try one at a time. Also looking at Volet? See <a href="/blog/arc-next-vs-volet/">arc-next vs Volet</a>.</p>
+
+  <h2>Questions</h2>
+  <h3>Is arc-next a fork of Arcify?</h3>
+  <p>No. It shares no code with Arcify and works differently: it has no side panel.</p>
+  <h3>Can I use Arcify with Chrome's vertical tabs?</h3>
+  <p>Yes, but then you have two vertical lists: Chrome's strip and Arcify's panel.</p>
+  <h3>Which one is closer to Arc?</h3>
+  <p>Arcify looks more like Arc, because it draws the sidebar itself. arc-next feels more like Chrome with Arc's habits: pinned tabs that reset, Peek, <kbd>⌘T</kbd>, and Today tabs that clear themselves.</p>
+  <h3>Does either one cost money?</h3>
+  <p>No. Both are free and open source.</p>
+  <div class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Add arc-next to Chrome</a></div>
+  <p class="small">More: <a href="/blog/arc-to-chrome/">The full Arc to Chrome guide</a> · <a href="/blog/import-arc-data-export-md/">Import Arc Data Export.md</a> · <a href="/blog/arc-next-vs-volet/">arc-next vs Volet</a></p>
+</article>
+</main>
+<footer class="wrap small">
+  <p>arc-next is an independent open-source project under the MIT license. It is not affiliated with or endorsed by The Browser Company or Atlassian. "Arc" is a trademark of its owner. This website uses Google Analytics to count visits; the extension sends only the anonymous setup-guide stats described in the privacy policy.</p>
+  <p><a href="https://github.com/TalkWIthKeyboard/arc-next/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next/issues">Feedback</a> · <a href="/blog/">Blog</a> · <a href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Chrome Web Store</a></p>
+  <p>Listed on <a href="https://www.opensourcealternatives.to">Open Source Alternatives</a> · <a href="https://alternativeto.net/software/arc-next/about/?utm_source=badge&amp;utm_medium=referral">AlternativeTo</a></p>
+</footer>
+</html>

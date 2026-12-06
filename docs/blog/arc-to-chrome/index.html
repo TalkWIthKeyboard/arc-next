@@ -3,31 +3,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>How to move from Arc to Chrome with arc-next</title>
-<meta name="description" content="Move your Arc Favorites, Spaces and folders into Chrome's vertical tabs with arc-next, then bring your passwords and extensions. A step-by-step guide.">
+<title>Move from Arc to Chrome: Spaces, Tabs and Passwords (2026)</title>
+<meta name="description" content="Move Arc Spaces, folders and Favorites into Chrome's vertical tabs from StorableSidebar.json or Arc Data Export.md, even after Dec 22, then your passwords.">
 <link rel="canonical" href="https://arcnext.cc/blog/arc-to-chrome/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-39WB9QW2ET"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-39WB9QW2ET");</script>
 <link rel="icon" href="/site/icon32.png">
+<link rel="preload" as="font" type="font/woff2" href="/site/InstrumentSerif.woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How to move from Arc to Chrome with arc-next">
-<meta property="og:description" content="Your sidebar, passwords and extensions, step by step, before Arc stops working on December 22, 2026.">
+<meta property="og:title" content="How to move from Arc to Chrome: Spaces, pinned tabs, passwords and extensions">
+<meta property="og:description" content="Move Arc Spaces, folders and Favorites into Chrome's vertical tabs from StorableSidebar.json or Arc Data Export.md, even after Dec 22, then your passwords.">
 <meta property="og:url" content="https://arcnext.cc/blog/arc-to-chrome/">
 <meta property="og:image" content="https://arcnext.cc/site/og-1200x630.png">
+<meta property="og:site_name" content="arc-next">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to move from Arc to Chrome with arc-next","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"arc-next","url":"https://arcnext.cc/"},"mainEntityOfPage":"https://arcnext.cc/blog/arc-to-chrome/","image":"https://arcnext.cc/site/og-1200x630.png"}
+[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to move from Arc to Chrome: Spaces, pinned tabs, passwords and extensions", "description": "Move Arc Spaces, folders and Favorites into Chrome's vertical tabs from StorableSidebar.json or Arc Data Export.md, even after Dec 22, then your passwords.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "arc-next", "url": "https://arcnext.cc/"}, "publisher": {"@type": "Organization", "name": "arc-next", "url": "https://arcnext.cc/", "logo": {"@type": "ImageObject", "url": "https://arcnext.cc/site/icon96.png"}}, "mainEntityOfPage": "https://arcnext.cc/blog/arc-to-chrome/", "image": "https://arcnext.cc/site/og-1200x630.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "arc-next", "item": "https://arcnext.cc/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://arcnext.cc/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to move from Arc to Chrome: Spaces, pinned tabs, passwords and extensions", "item": "https://arcnext.cc/blog/arc-to-chrome/"}]}]
 </script>
 <header class="nav wrap">
-  <a class="home" href="/"><img src="/site/icon96.png" width="36" height="36" alt="" style="margin:0;border:0;border-radius:0">arc-next</a>
+  <a class="brand" href="/">
+    <img src="/site/icon96.png" width="36" height="36" alt="">
+    <strong>arc-next</strong>
+  </a>
   <a href="/blog/">Blog</a>
   <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a>
   <a class="btn" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Add to Chrome</a>
 </header>
 <main class="wrap">
 <article>
-  <h1>How to move from Arc to Chrome with arc-next</h1>
+  <nav class="small crumbs" aria-label="Breadcrumb"><a href="/">arc-next</a> / <a href="/blog/">Blog</a></nav>
+  <h1>How to move from Arc to Chrome: Spaces, pinned tabs, passwords and extensions</h1>
   <p class="small">December 6, 2026 · about 10 minutes to do</p>
 
   <p>Arc stops working on December 22, 2026. Chrome cannot import from Arc on its own: its import tool does not list Arc, and Arc keeps its sidebar in a file of its own that Chrome does not read. This guide moves your sidebar with <a href="/">arc-next</a>, a free, open-source Chrome extension, and then covers the things an extension cannot move for you.</p>
@@ -35,11 +42,11 @@
   <div class="panel">
   <p><strong>Do this first, even if you move later.</strong> Copy this file somewhere safe. It holds your whole Arc sidebar:</p>
   <p><code>~/Library/Application Support/Arc/StorableSidebar.json</code></p>
-  <p>In Finder, press <kbd>⇧⌘G</kbd>, paste the path, and copy the file to your Documents folder. On Windows, open Arc's Settings → Advanced → <strong>Export Data</strong> and keep the <code>Arc Data Export.md</code> file it saves.</p>
+  <p>In Finder, press <kbd>⇧⌘G</kbd>, paste the path, and copy the file to your Documents folder. On Windows, open Arc's Settings → Advanced → <strong>Export Data</strong> and keep the <code>Arc Data Export.md</code> file it saves. Arc for Windows has a <code>StorableSidebar.json</code> too, under <code>%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_*\LocalCache\Local\Arc\</code>; copy it as a second backup. Do not uninstall Arc before you have a copy.</p>
   </div>
 
   <h2>What moves, and how</h2>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>From Arc</th><th>Into Chrome</th><th>How</th></tr>
     <tr><td>Favorites</td><td>Pinned tabs</td><td>arc-next import</td></tr>
     <tr><td>Pinned tabs in a Space</td><td>A tab group named <code>🧲 Work</code></td><td>arc-next import</td></tr>
@@ -49,18 +56,18 @@
     <tr><td>Extensions</td><td>The same extensions</td><td>Reinstall from the Chrome Web Store (step 6)</td></tr>
     <tr><td>Signed-in sessions</td><td>Not moved</td><td>Sign in again (step 7)</td></tr>
     <tr><td>History, Easels, notes, Boosts</td><td>Not moved</td><td></td></tr>
-  </table>
+  </table></div>
 
   <h2>1. Put Chrome's tabs on the side</h2>
-  <p>Chrome has vertical tabs built in. Right-click the tab strip at the top of the window and choose <strong>Show Tabs Vertically</strong>. That column is your sidebar. arc-next works on it directly and does not draw a second one.</p>
+  <p>Chrome has vertical tabs built in. Right-click the tab strip at the top of the window and choose <strong>Show Tabs Vertically</strong>. If the menu does not have it, update Chrome first. That column is your sidebar. arc-next works on it directly and does not draw a second one.</p>
 
   <h2>2. Install arc-next</h2>
-  <p>Add it from the <a href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Chrome Web Store</a>. A welcome page opens and walks you through the setup. Two shortcuts are worth setting when it asks, because Chrome does not let an extension claim them by itself: <kbd>⌘T</kbd> for the command bar and <kbd>⌘D</kbd> to pin a page into a Space.</p>
+  <p>Add it from the <a href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Chrome Web Store</a>. A welcome page opens and walks you through the setup. Two shortcuts are worth setting when it asks, because Chrome does not let an extension claim them by itself: <kbd>⌘T</kbd> for the command bar and <kbd>⌘D</kbd> to pin a page into a Space (<kbd>Ctrl+T</kbd> and <kbd>Ctrl+D</kbd> on Windows and Linux).</p>
 
-  <h2>3. Import your sidebar</h2>
+  <h2>3. Import your Arc sidebar into Chrome</h2>
   <img src="/site/5-arc-import.webp" width="1280" height="800" loading="lazy" alt="The arc-next import step listing Arc Spaces and where each part goes">
   <ol>
-    <li>On the import step of the welcome page, click the box, press <kbd>⇧⌘G</kbd> in the file picker and paste <code>~/Library/Application Support/Arc/StorableSidebar.json</code>. On Windows, choose <code>Arc Data Export.md</code> instead.</li>
+    <li>On the import step of the welcome page, drop the copy of <code>StorableSidebar.json</code> you saved onto the box. Or click the box, press <kbd>⇧⌘G</kbd> in the file picker and paste <code>~/Library/Application Support/Arc/StorableSidebar.json</code>. On Windows, use <code>Arc Data Export.md</code> (<a href="/blog/import-arc-data-export-md/">how that file imports</a>).</li>
     <li>Tick the Spaces you want in this Chrome profile. In Arc a Space belongs to a profile, so if you kept work and personal apart, import each Space in the Chrome profile it belongs to.</li>
     <li>Check where each part goes, then click <strong>Import</strong>.</li>
   </ol>
@@ -69,40 +76,51 @@
 
   <h2>4. Check that it behaves like Arc</h2>
   <ul>
-    <li><strong>Favorites and pinned tabs stay put.</strong> <kbd>⌘W</kbd> sends one back to its pinned address instead of closing it, and <kbd>⌃R</kbd> resets it.</li>
-    <li><strong>Links to other sites open in a Peek window</strong> over the pinned page. Press <kbd>⌘O</kbd> to keep one as a normal tab.</li>
+    <li><strong>Favorites and pinned tabs stay put.</strong> <kbd>⌘W</kbd> (<kbd>Ctrl+W</kbd>) sends one back to its pinned address instead of closing it, and <kbd>⌃R</kbd> (<kbd>Alt+R</kbd>) resets it.</li>
+    <li><strong>Links to other sites open in a Peek window</strong> over the pinned page. Press <kbd>⌘O</kbd> (<kbd>Ctrl+O</kbd>) to keep one as a normal tab.</li>
     <li><strong>Everything else is Today.</strong> Idle tabs are archived after 12 hours.</li>
-    <li><strong><kbd>⌘T</kbd> opens the command bar</strong>, which searches tabs, history and bookmarks.</li>
+    <li><strong><kbd>⌘T</kbd> (<kbd>Ctrl+T</kbd>) opens the command bar</strong>, which searches tabs, history and bookmarks.</li>
   </ul>
 
-  <h2>5. Move your passwords</h2>
+  <h2>5. Move your Arc passwords to Chrome</h2>
   <p>An extension is not allowed to read another browser's saved passwords, so this part is by hand. Do it while Arc still opens.</p>
   <ol>
-    <li>In Arc, open <code>arc://password-manager/settings</code> and next to <strong>Export passwords</strong> click <strong>Download file</strong>. Arc saves a <code>.csv</code> file.</li>
+    <li>In Arc, open <code>arc://password-manager/settings</code> and next to <strong>Export passwords</strong> click <strong>Download file</strong>. Arc saves a <code>.csv</code> file. If you use more than one Arc profile, such as Work and Personal, do this once in each profile and give each file its own name: every profile has its own passwords.</li>
     <li>In Chrome, open <code>chrome://password-manager/settings</code>, click <strong>Select file</strong> next to <strong>Import passwords</strong>, and choose that file.</li>
     <li>Delete the <code>.csv</code> file and empty the Trash. It holds every password in plain text.</li>
   </ol>
   <p>If you use 1Password, Bitwarden or another password manager, skip this step and install its extension in Chrome.</p>
 
   <h2>6. Reinstall your extensions</h2>
-  <p>Arc runs Chrome extensions, so every one you used is in the Chrome Web Store. Open <code>arc://extensions</code> in Arc to see your list, and add each one in Chrome. Their settings do not move, so sign in to them again or use their own export where they have one.</p>
+  <p>Arc runs Chrome extensions, so every one you used is in the Chrome Web Store. Open <code>arc://extensions</code> in Arc to see your list, in each profile if you have more than one, and add each one in Chrome. Their settings do not move, so sign in to them again or use their own export where they have one.</p>
 
   <h2>7. Sign in to your sites again</h2>
-  <p>Signed-in sessions stay in Arc. Each browser locks its cookies with its own key in the system keychain, and an extension cannot reach it. With your passwords imported in step 5, Chrome fills them in, so this is mostly one click per site. Do the important ones now, while Arc still works and can receive a sign-in code or show you which account you used.</p>
+  <p>Signed-in sessions stay in Arc. Each browser locks its cookies with its own key in the system keychain, and an extension cannot reach it. With your passwords imported in step 5, Chrome fills them in, so this is mostly one click per site. Do the important ones now, while Arc is still signed in to your email and accounts, so you can check which account you used and read a verification code.</p>
 
   <h2>What does not move</h2>
   <ul>
-    <li><strong>History.</strong> Arc has no history export.</li>
+    <li><strong>History.</strong> Arc has no built-in history export, and Chrome cannot import Arc's history.</li>
     <li><strong>Easels, notes and Boosts.</strong> Chrome has nothing to put them in.</li>
     <li><strong>Switching profiles inside one window.</strong> Chrome keeps each profile in its own window.</li>
   </ul>
+  <p>Comparing extensions first? See <a href="/blog/arc-next-vs-arcify/">arc-next vs Arcify</a> and <a href="/blog/arc-next-vs-volet/">arc-next vs Volet</a>.</p>
 
-  <p>Stuck on a step? <a href="https://github.com/TalkWIthKeyboard/arc-next/issues">Open an issue</a> and say which one.</p>
-  <p><a class="cta" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk"><strong>Add arc-next to Chrome</strong></a></p>
+  <h2>Questions</h2>
+  <h3>Can Chrome import Arc Data Export.md directly?</h3>
+  <p>No. Chrome imports from Safari, Firefox or a bookmarks HTML file, and Arc's export is a Markdown list of links. arc-next reads the Markdown file itself and opens the links as pinned tabs and tab groups. <a href="/blog/import-arc-data-export-md/">Here is how</a>.</p>
+  <h3>Will importing hundreds of Arc tabs freeze Chrome?</h3>
+  <p>It should not. arc-next 0.4.4 opens them 20 at a time and puts each one to sleep before it loads, so a tab takes memory only once you click it.</p>
+  <h3>Can I recover my Arc tabs after December 22, 2026?</h3>
+  <p>Yes, if you have the file. The import does not need Arc to run. If Arc is still installed, <code>StorableSidebar.json</code> is still on your disk at the path above, and arc-next can read it. If you saved <code>Arc Data Export.md</code> earlier, that works too. Passwords are different: they can only be exported from inside Arc, so do step 5 before December 22.</p>
+  <h3>Can I export Arc Spaces as Chrome bookmarks instead of tabs?</h3>
+  <p>arc-next imports to pinned tabs and tab groups, because those behave like Arc's Favorites and Spaces: they stay in the sidebar and reset to their address. If you want plain bookmarks, use a converter that turns <code>StorableSidebar.json</code> into a bookmarks HTML file and import that in Chrome.</p>
+  <div class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Add arc-next to Chrome</a></div>
+  <p class="small">More: <a href="/blog/import-arc-data-export-md/">Import Arc Data Export.md</a> · <a href="/blog/arc-next-vs-arcify/">arc-next vs Arcify</a> · <a href="/blog/arc-next-vs-volet/">arc-next vs Volet</a></p>
 </article>
 </main>
 <footer class="wrap small">
-  <p>arc-next is an independent open-source project under the MIT license. It is not affiliated with or endorsed by The Browser Company or Atlassian. "Arc" is a trademark of its owner.</p>
-  <p><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next/issues">Feedback</a></p>
+  <p>arc-next is an independent open-source project under the MIT license. It is not affiliated with or endorsed by The Browser Company or Atlassian. "Arc" is a trademark of its owner. This website uses Google Analytics to count visits; the extension sends only the anonymous setup-guide stats described in the privacy policy.</p>
+  <p><a href="https://github.com/TalkWIthKeyboard/arc-next/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next/issues">Feedback</a> · <a href="/blog/">Blog</a> · <a href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Chrome Web Store</a></p>
+  <p>Listed on <a href="https://www.opensourcealternatives.to">Open Source Alternatives</a> · <a href="https://alternativeto.net/software/arc-next/about/?utm_source=badge&amp;utm_medium=referral">AlternativeTo</a></p>
 </footer>
 </html>

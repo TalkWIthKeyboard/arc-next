@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Import Arc Data Export.md into Chrome (Tabs, Not Text)</title>
+<meta name="description" content="Chrome can't import Arc Data Export.md. arc-next opens your Arc Spaces, folders and Favorites from it as Chrome pinned tabs and tab groups.">
+<link rel="canonical" href="https://arcnext.cc/blog/import-arc-data-export-md/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-39WB9QW2ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-39WB9QW2ET");</script>
+<link rel="icon" href="/site/icon32.png">
+<link rel="preload" as="font" type="font/woff2" href="/site/InstrumentSerif.woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to import Arc Data Export.md into Chrome">
+<meta property="og:description" content="Chrome can't import Arc Data Export.md. arc-next opens your Arc Spaces, folders and Favorites from it as Chrome pinned tabs and tab groups.">
+<meta property="og:url" content="https://arcnext.cc/blog/import-arc-data-export-md/">
+<meta property="og:image" content="https://arcnext.cc/site/og-1200x630.png">
+<meta property="og:site_name" content="arc-next">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to import Arc Data Export.md into Chrome", "description": "Chrome can't import Arc Data Export.md. arc-next opens your Arc Spaces, folders and Favorites from it as Chrome pinned tabs and tab groups.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "arc-next", "url": "https://arcnext.cc/"}, "publisher": {"@type": "Organization", "name": "arc-next", "url": "https://arcnext.cc/", "logo": {"@type": "ImageObject", "url": "https://arcnext.cc/site/icon96.png"}}, "mainEntityOfPage": "https://arcnext.cc/blog/import-arc-data-export-md/", "image": "https://arcnext.cc/site/og-1200x630.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "arc-next", "item": "https://arcnext.cc/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://arcnext.cc/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to import Arc Data Export.md into Chrome", "item": "https://arcnext.cc/blog/import-arc-data-export-md/"}]}]
+</script>
+<header class="nav wrap">
+  <a class="brand" href="/">
+    <img src="/site/icon96.png" width="36" height="36" alt="">
+    <strong>arc-next</strong>
+  </a>
+  <a href="/blog/">Blog</a>
+  <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a>
+  <a class="btn" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Add to Chrome</a>
+</header>
+<main class="wrap">
+<article>
+  <nav class="small crumbs" aria-label="Breadcrumb"><a href="/">arc-next</a> / <a href="/blog/">Blog</a></nav>
+  <h1>How to import Arc Data Export.md into Chrome</h1>
+  <p class="small">December 6, 2026 · about 5 minutes to do</p>
+
+  <p>Arc's <strong>Export Data</strong> saves one file, <code>Arc Data Export.md</code>. Arc's help page calls it a list of links rather than a bookmarks file, and that is the problem: Chrome's import accepts Safari, Firefox or a bookmarks HTML file, so it has nowhere to put a Markdown file. Most guides stop there and tell you to open the links one at a time.</p>
+  <p><a href="/">arc-next</a>, a free, open-source Chrome extension, reads the Markdown file directly. Each Space becomes a set of Chrome tab groups, and your Favorites become pinned tabs, in Chrome's own vertical tab strip.</p>
+
+  <h2>1. Export the file from Arc</h2>
+  <ul>
+    <li><strong>macOS:</strong> in the menu bar choose Arc → Settings → Advanced → <strong>Export Data</strong>, and pick where to save.</li>
+    <li><strong>Windows:</strong> open Arc's Settings, go to Advanced, and use the export option there (Arc labels it Export Data, or Export Spaces and tabs).</li>
+  </ul>
+  <p>You get a file named <code>Arc Data Export.md</code>. Arc has to be running to make it, so do this before December 22, 2026.</p>
+
+  <h2>2. What is inside the file</h2>
+  <p>It is plain text. A line starting with <code>#</code> is a Space. A line starting with <code>##</code> or <code>###</code> is a folder, and each <code>-</code> line under it is a link:</p>
+  <pre># Work
+
+## Favorites
+- https://mail.google.com/
+
+## Docs
+- https://docs.google.com/
+
+### Specs
+- https://example.com/spec</pre>
+  <p>arc-next also accepts links written as <code>- [Title](https://example.com/)</code>.</p>
+  <p>One thing to know before you import: in this file the <strong>Favorites</strong> section of a Space also holds the pinned and Today tabs that were not inside a folder. Arc does not keep them apart in the export.</p>
+
+  <h2>3. Import it into Chrome</h2>
+  <ol>
+    <li>In Chrome, right-click the tab strip and choose <strong>Show Tabs Vertically</strong>. If the menu does not have it, update Chrome first.</li>
+    <li>Add <a href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">arc-next from the Chrome Web Store</a>. Its welcome page opens. If you already have it, click the arc-next icon and choose <strong>Import from Arc</strong>.</li>
+    <li>On the import step, drop <code>Arc Data Export.md</code> on the box, or click the box and choose the file. The file is read in your browser and is not uploaded anywhere.</li>
+    <li>Tick the Spaces you want in this Chrome profile.</li>
+    <li>For each section, choose where it goes: <strong>Pinned tabs</strong>, a <strong>🧲 group</strong>, or <strong>Skip</strong>. Because a Space's Favorites section can be long in this file, set it to a group if you do not want all of it pinned.</li>
+    <li>Click <strong>Import</strong>. The button counts the tabs as they arrive.</li>
+  </ol>
+  <img src="/site/5-arc-import.webp" width="1280" height="800" loading="lazy" alt="The arc-next import step, listing each Arc Space and a destination for every section">
+
+  <h2>What you get in Chrome</h2>
+  <div class="table-wrap"><table>
+    <tr><th>In the file</th><th>In Chrome</th></tr>
+    <tr><td><code># Work</code></td><td>The prefix of its groups: <code>🧲 Work</code></td></tr>
+    <tr><td><code>## Favorites</code></td><td>Pinned tabs, or a <code>🧲 Work</code> group if you choose that</td></tr>
+    <tr><td><code>## Docs</code></td><td>A tab group named <code>🧲 Work/Docs</code></td></tr>
+    <tr><td><code>### Specs</code> under Docs</td><td>A tab group named <code>🧲 Work/Docs/Specs</code></td></tr>
+    <tr><td>Links that are not web pages (<code>arc://</code>, <code>file://</code>)</td><td>Left out, and counted on the import step</td></tr>
+  </table></div>
+  <p>Imported tabs do not load. Each one sleeps until you click it, so a long export does not use up your memory. Until you open a tab for the first time, the sidebar shows its address instead of its title. Importing the same file twice does not open anything twice.</p>
+
+  <h2>Arc Data Export.md or StorableSidebar.json?</h2>
+  <p>Arc also keeps its sidebar in a file named <code>StorableSidebar.json</code>, and arc-next reads that file too. On a Mac it is at <code>~/Library/Application Support/Arc/StorableSidebar.json</code>. On Windows it is under <code>%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_*\LocalCache\Local\Arc\</code>, which is harder to find than the export. If you have both files, use the JSON one.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th><code>StorableSidebar.json</code></th><th><code>Arc Data Export.md</code></th></tr>
+    <tr><td>Where it comes from</td><td>Already on your disk</td><td>Arc → Settings → Advanced → Export Data</td></tr>
+    <tr><td>Favorites, pinned and Today tabs</td><td>Kept apart</td><td>Loose ones are merged into Favorites</td></tr>
+    <tr><td>Folders</td><td>Yes, nested</td><td>Yes, nested</td></tr>
+    <tr><td>Needs Arc to run</td><td>No</td><td>Yes, to create it</td></tr>
+    <tr><td>Best for</td><td>macOS, and recovery after Arc stops</td><td>Windows, or when the JSON file is gone</td></tr>
+  </table></div>
+
+  <h2>Questions</h2>
+  <h3>Can Chrome open Arc Data Export.md by itself?</h3>
+  <p>Chrome can show it as text, but it cannot import it. Its import tool takes Safari, Firefox or a bookmarks HTML file.</p>
+  <h3>Does arc-next upload my export file?</h3>
+  <p>No. The file is read inside the extension page in your browser. arc-next has no server.</p>
+  <h3>Can I convert Arc Data Export.md into Chrome bookmarks?</h3>
+  <p>arc-next imports it as pinned tabs and tab groups, not bookmarks, because those stay in the sidebar the way Arc's pinned tabs did. If you want plain bookmarks, a converter that makes a bookmarks HTML file from <code>StorableSidebar.json</code> is the better tool.</p>
+  <h3>The import shows fewer links than my file has. Why?</h3>
+  <p>Links that are not web pages (for example <code>arc://</code> or <code>file://</code> addresses) are left out, and pages you already have pinned or in a 🧲 group are not opened a second time.</p>
+  <div class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Add arc-next to Chrome</a></div>
+  <p class="small">More: <a href="/blog/arc-to-chrome/">The full Arc to Chrome guide</a> · <a href="/blog/arc-next-vs-arcify/">arc-next vs Arcify</a> · <a href="/blog/arc-next-vs-volet/">arc-next vs Volet</a></p>
+</article>
+</main>
+<footer class="wrap small">
+  <p>arc-next is an independent open-source project under the MIT license. It is not affiliated with or endorsed by The Browser Company or Atlassian. "Arc" is a trademark of its owner. This website uses Google Analytics to count visits; the extension sends only the anonymous setup-guide stats described in the privacy policy.</p>
+  <p><a href="https://github.com/TalkWIthKeyboard/arc-next/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next">GitHub</a> · <a href="https://github.com/TalkWIthKeyboard/arc-next/issues">Feedback</a> · <a href="/blog/">Blog</a> · <a href="https://chromewebstore.google.com/detail/arc-next/pdjfhfbahgalbcpabpghbhobacmimjbk">Chrome Web Store</a></p>
+  <p>Listed on <a href="https://www.opensourcealternatives.to">Open Source Alternatives</a> · <a href="https://alternativeto.net/software/arc-next/about/?utm_source=badge&amp;utm_medium=referral">AlternativeTo</a></p>
+</footer>
+</html>
