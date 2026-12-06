@@ -120,7 +120,7 @@ The welcome page that opens after installing has an import step. To open it agai
 | A folder, nested or not | Its own group, such as `🧲 Life/Study/English` |
 | Today tabs              | Skipped unless you choose otherwise            |
 
-Imported tabs load once so they get a title and an icon, then go to sleep until you click them. Importing the same file twice does not open anything twice. Split views come over as separate tabs; Easels, notes and Boosts do not come over.
+Imported tabs do not load: each one sleeps until you click it, and until then the sidebar shows its address instead of its title. Importing the same file twice does not open anything twice. Split views come over as separate tabs; Easels, notes and Boosts do not come over.
 
 ### 5. Pin a page and try Favorites
 
