@@ -226,11 +226,12 @@ async function load(file) {
   render();
 }
 
-// Imported tabs load once, so the sidebar shows a title and an icon, and are then put to sleep.
-const loading = new Set();
-chrome.tabs.onUpdated.addListener((id, info) => {
-  if (info.status === 'complete' && loading.delete(id)) setTimeout(() => chrome.tabs.discard(id).catch(() => {}), 2000);
-});
+// Imported tabs do not load: each is put to sleep as soon as it has its address, and loads when it is clicked.
+// (Sleeping it any earlier leaves a tab with no address at all.) Until then the sidebar shows the address as its name.
+// Only BATCH are open at a time: a few hundred at once takes more memory than the machine has.
+const BATCH = 20;
+const waiting = new Map(); // tab id → resolve, called with true when the tab has its address
+chrome.tabs.onUpdated.addListener((id, info) => info.url && waiting.get(id)?.(true));
 
 async function importArc() {
   const { windowId } = await chrome.tabs.getCurrent();
@@ -238,14 +239,27 @@ async function importArc() {
   const have = new Set(Object.values((await chrome.storage.session.get('locks')).locks || {}));
   const fresh = (urls) => urls.filter((u) => !have.has(u) && have.add(u));
   let count = 0;
-  const open = async (url, pinned) => {
-    const t = await chrome.tabs.create({ url, pinned, windowId, active: false });
-    count++;
-    loading.add(t.id);
-    return t.id;
+  const open = async (urls, pinned, place) => {
+    for (let i = 0; i < urls.length; i += BATCH) {
+      const tabs = await Promise.all(urls.slice(i, i + BATCH).map((url) => chrome.tabs.create({ url, pinned, windowId, active: false })));
+      const ids = tabs.map((t) => t.id);
+      const placed = ids.map((id) => new Promise((done) => waiting.set(id, done) && setTimeout(done, 15000))); // a site that hangs does not stop the import
+      count += ids.length;
+      document.getElementById('next').textContent = `${count} / ${total}`;
+      const put = place?.(ids);
+      await Promise.all(
+        placed.map(async (has, k) => {
+          const ok = await has;
+          await put; // into its group first: on some Chrome versions sleeping gives a tab a new id
+          waiting.delete(ids[k]);
+          if (ok) await chrome.tabs.discard(ids[k]).catch(() => {}); // one that hangs stays awake
+        }),
+      );
+    }
   };
   const todo = jobs();
-  for (const job of todo.filter((x) => x.pin)) for (const url of fresh(job.urls)) await open(url, true);
+  const total = new Set(todo.flatMap((x) => x.urls).filter((u) => !have.has(u))).size;
+  await open(fresh(todo.filter((x) => x.pin).flatMap((x) => x.urls)), true);
 
   const groups = new Map(); // sections with the same title share one group
   for (const job of todo.filter((x) => !x.pin)) {
@@ -257,17 +271,13 @@ async function importArc() {
   const pinned = (await chrome.tabs.query({ windowId, pinned: true })).length;
   // Each new group goes to the top of the strip, so walk them backwards to end up in Arc's order.
   for (const [title, g] of [...groups].reverse()) {
-    const tabIds = [];
-    for (const url of fresh(g.urls)) tabIds.push(await open(url, false));
-    if (!tabIds.length) continue;
-    const old = existing.find((x) => x.title === title);
-    if (old) {
-      await chrome.tabs.group({ tabIds, groupId: old.id });
-      continue;
-    }
-    const groupId = await chrome.tabs.group({ tabIds, createProperties: { windowId } });
-    await chrome.tabGroups.update(groupId, { title, collapsed: g.folder });
-    await chrome.tabGroups.move(groupId, { index: pinned });
+    let groupId = existing.find((x) => x.title === title)?.id;
+    await open(fresh(g.urls), false, async (tabIds) => {
+      if (groupId) return chrome.tabs.group({ tabIds, groupId });
+      groupId = await chrome.tabs.group({ tabIds, createProperties: { windowId } });
+      await chrome.tabGroups.update(groupId, { title, collapsed: g.folder });
+      await chrome.tabGroups.move(groupId, { index: pinned });
+    });
   }
   track('arc_import');
   return { tabs: count };
