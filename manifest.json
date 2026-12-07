@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "arc-next: Native Vertical Tabs, Spaces & Command Bar",
+  "name": "arc-next: Arc to Chrome Import, Spaces & Native Vertical Tabs",
   "short_name": "arc-next",
-  "version": "0.4.4",
-  "description": "Arc-style sidebar on Chrome's native vertical tabs, no side panel. Favorites, Spaces, command bar, auto-archive & Arc import.",
+  "version": "0.4.5",
+  "description": "Move from Arc to Chrome: import Spaces and pinned tabs into native vertical tabs. Favorites, command bar and Peek. No side panel.",
   "permissions": ["tabs", "tabGroups", "storage", "sessions", "alarms", "bookmarks", "history", "favicon", "search", "scripting"],
   "background": {
     "service_worker": "background.js",
