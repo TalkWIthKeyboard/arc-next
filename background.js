@@ -65,8 +65,9 @@ async function snapshot({ locks, homes }) {
 // would load every one of them. Only while the session is settling, so tabs opened later are left alone.
 // Chrome can restore a Space before its name, so a grouped tab is also recognised by a URL saved in the snapshot.
 const known = chrome.storage.local.get('sidebar').then(({ sidebar }) => new Set(sidebar?.groups.flatMap((g) => g.urls)));
+// Only once the tab has its address (tab.url, not pendingUrl): put to sleep any earlier, Chrome 158 leaves it empty for good.
 async function nap(tab) {
-  const url = tab.pendingUrl || tab.url;
+  const url = tab.url;
   if (!settling || tab.active || tab.discarded || !isWeb(url)) return;
   if (tab.pinned || (tab.groupId > -1 && (await known).has(url)) || (await managed(tab.groupId))) chrome.tabs.discard(tab.id).catch(() => {});
 }
@@ -87,7 +88,15 @@ async function restore() {
   napAll(); // tabs Chrome restored before this worker started
   fold();
   await new Promise((r) => setTimeout(r, 4000)); // give Chrome's own session restore the first go
-  const [tabs, groups] = await Promise.all([chrome.tabs.query({}), chrome.tabGroups.query({})]);
+  const [all, groups] = await Promise.all([chrome.tabs.query({}), chrome.tabGroups.query({})]);
+  // Favorites that 0.4.3 to 0.4.5 emptied (see nap) have no address left to go back to, and reopen when closed: remove them.
+  const dead = all.filter((t) => t.pinned && !t.pendingUrl && (!t.url || t.url === 'about:blank'));
+  await update(({ locks }) => {
+    for (const t of dead) delete locks[t.id];
+  });
+  await chrome.tabs.remove(dead.map((t) => t.id)).catch(() => {});
+  const tabs = all.filter((t) => !dead.includes(t));
+  if (sidebar) sidebar.pinned = sidebar.pinned.filter((u) => u !== 'about:blank');
   // Chrome brings pinned tabs back by itself even with session restore off, but not groups, so the two are
   // checked separately: pinned tabs are rebuilt only if none came back, groups one by one.
   // ponytail: only at startup, and a group that came back short is left as it is. If Chrome starts with no
